@@ -1,0 +1,30 @@
+<div class="module-shell">
+  <header class="module-header">
+    <div class="floating-bar">
+      <nav class="module-navigation module-navigation--left" aria-label="Left editor modules">
+        <a
+          class="module-link"
+          routerLink="/cards"
+          routerLinkActive="is-active"
+          ariaCurrentWhenActive="page"
+        >
+          Cards
+        </a>
+        <span class="module-link is-unavailable" aria-disabled="true">Drops</span>
+        <span class="module-link is-unavailable" aria-disabled="true">Decks</span>
+      </nav>
+
+      <img class="brand-logo" src="images/brand-fm.png" alt="Yu-Gi-Oh! Forbidden Memories" />
+
+      <nav class="module-navigation module-navigation--right" aria-label="Right editor modules">
+        <span class="module-link is-unavailable" aria-disabled="true">Equips</span>
+        <span class="module-link is-unavailable" aria-disabled="true">Traps</span>
+        <span class="module-link is-unavailable" aria-disabled="true">Magics</span>
+      </nav>
+    </div>
+  </header>
+
+  <div class="module-content">
+    <router-outlet />
+  </div>
+</div>
