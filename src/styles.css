@@ -1,3 +1,39 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+@import './app/features/home/home-page.component.css';
+
+:root {
+  --color-ivory: #f8f6ef;
+  --color-gold: #d4af37;
+  --color-gold-light: #f7d046;
+  --color-midnight: #0d1b4c;
+  --color-blue: #1b368c;
+  --color-crimson: #c8102e;
+  --color-crimson-deep: #8b0000;
+  --font-display: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-interface: "Trebuchet MS", "Segoe UI", sans-serif;
+
+  color-scheme: light;
+  font-family:
+    var(--font-interface), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  background: var(--color-ivory);
+  color: var(--color-midnight);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
