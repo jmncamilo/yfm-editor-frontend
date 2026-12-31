@@ -1,5 +1,5 @@
 .cards-page {
-  width: min(100%, 1200px);
+  width: min(100%, 1240px);
   margin-inline: auto;
 }
 
@@ -92,7 +92,7 @@
 
 .card-list__items {
   display: grid;
-  min-height: 0;
+  align-content: start;
   flex: 1;
   max-height: 610px;
   gap: 4px;
@@ -247,7 +247,6 @@
   margin-bottom: 9px;
   padding: 0;
   color: #343640;
-  font-weight: 600;
 }
 
 .artwork-slots {
