@@ -70,6 +70,69 @@ describe('App', () => {
       ['Cards', 'Drops', 'Decks'],
       ['Equips', 'Traps', 'Magics'],
     ]);
-    expect(compiled.textContent).toContain('No card data to display yet.');
+    expect(compiled.querySelectorAll('.card-row')).toHaveLength(22);
+    expect(compiled.querySelector('.editor-form')).toBeNull();
+    expect(compiled.textContent).toContain('Select a card to start editing.');
+  });
+
+  it('should show a blank editor when a mock card is selected', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await TestBed.inject(Router).navigateByUrl('/cards');
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const cardRows = fixture.nativeElement.querySelectorAll(
+      '.card-row',
+    ) as NodeListOf<HTMLButtonElement>;
+    cardRows[0].click();
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.selected-card')?.textContent?.trim()).toBe(
+      '001 - Blue-Eyes White Dragon',
+    );
+    expect(
+      compiled.querySelectorAll('.editor-form input, .editor-form select, .editor-form textarea'),
+    ).toHaveLength(12);
+    expect(
+      Array.from(
+        compiled.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+          '.editor-form input, .editor-form select, .editor-form textarea',
+        ),
+      ).every((control) => control.value === ''),
+    ).toBe(true);
+
+    const cardName = compiled.querySelector<HTMLInputElement>('.editor-form input[type="text"]');
+    expect(cardName).not.toBeNull();
+    cardName!.value = 'Temporary value';
+
+    cardRows[1].click();
+    fixture.detectChanges();
+
+    expect(
+      Array.from(
+        compiled.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
+          '.editor-form input, .editor-form select, .editor-form textarea',
+        ),
+      ).every((control) => control.value === ''),
+    ).toBe(true);
+  });
+
+  it('should filter the mock card list by number or name', async () => {
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    await TestBed.inject(Router).navigateByUrl('/cards');
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const search = fixture.nativeElement.querySelector('.search-field input') as HTMLInputElement;
+    search.value = 'wizard';
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+    fixture.detectChanges();
+
+    const cardRows = fixture.nativeElement.querySelectorAll('.card-row');
+    expect(cardRows).toHaveLength(1);
+    expect(cardRows[0].textContent?.trim()).toBe('016 - Time Wizard');
   });
 });
