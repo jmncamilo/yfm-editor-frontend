@@ -71,6 +71,9 @@ describe('App', () => {
       ['Equips', 'Traps', 'Magics'],
     ]);
     expect(compiled.querySelectorAll('.card-row')).toHaveLength(22);
+    expect(compiled.querySelector('.card-row')?.textContent?.trim()).toBe(
+      '001 - Blue-Eyes White Dragon',
+    );
     expect(compiled.querySelector('.editor-form')).toBeNull();
     expect(compiled.textContent).toContain('Select a card to start editing.');
   });

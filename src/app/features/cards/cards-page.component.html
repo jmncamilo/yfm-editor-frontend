@@ -22,15 +22,15 @@
       </label>
 
       <div class="card-list__items" aria-label="Sample cards">
-        @for (card of filteredCards(); track card.number) {
+        @for (card of filteredCards(); track card.id) {
           <button
             class="card-row"
-            [class.is-selected]="selectedCard()?.number === card.number"
-            [attr.aria-pressed]="selectedCard()?.number === card.number"
+            [class.is-selected]="selectedCard()?.id === card.id"
+            [attr.aria-pressed]="selectedCard()?.id === card.id"
             type="button"
             (click)="selectCard(card)"
           >
-            <span>{{ card.number }} - {{ card.name }}</span>
+            <span>{{ formatCardId(card.id) }} - {{ card.name }}</span>
           </button>
         } @empty {
           <p class="list-empty">No cards match your search.</p>
@@ -54,7 +54,7 @@
       </div>
 
       @if (selectedCard(); as card) {
-        <p class="selected-card">{{ card.number }} - {{ card.name }}</p>
+        <p class="selected-card">{{ formatCardId(card.id) }} - {{ card.name }}</p>
         <form #cardForm class="editor-form">
           <label class="form-field">
             <span>Card Name</span>
