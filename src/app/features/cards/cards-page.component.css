@@ -191,26 +191,12 @@
   font-size: 14px;
 }
 
-.editor-form {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 14px 12px;
-}
-
 .form-field {
   display: grid;
   min-width: 0;
-  grid-column: span 3;
   gap: 5px;
-  color: var(--color-midnight);
   font-size: 14px;
   font-weight: 600;
-}
-
-.editor-form > .form-field:nth-of-type(5),
-.editor-form > .form-field:nth-of-type(6),
-.editor-form > .form-field:nth-of-type(7) {
-  grid-column: span 2;
 }
 
 .form-field input,
@@ -225,17 +211,12 @@
   background: rgb(255 255 255 / 59%);
   color: var(--color-midnight);
   font: inherit;
-  font-size: 14px;
   font-weight: 400;
 }
 
 .form-field textarea {
   min-height: 56px;
   resize: vertical;
-}
-
-.form-field--wide {
-  grid-column: 1 / -1;
 }
 
 .artwork-field {
@@ -275,7 +256,6 @@
   width: 68px;
   height: 64px;
   border: 1px dashed #d8d0c0;
-  border-radius: 3px;
 }
 
 .artwork-placeholder--small {
@@ -296,5 +276,24 @@
   .card-list__items {
     flex: 0 1 auto;
     max-height: 330px;
+  }
+}
+
+@media (max-width: 620px) {
+  .editor-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .editor-form > .form-field,
+  .artwork-field {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .editor-form > .form-field:nth-of-type(6),
+  .editor-form > .form-field:nth-of-type(7),
+  .editor-form > .form-field:nth-of-type(8),
+  .editor-form > .form-field:nth-of-type(9) {
+    grid-column: span 1;
   }
 }

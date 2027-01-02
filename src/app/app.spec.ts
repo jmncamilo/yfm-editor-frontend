@@ -98,13 +98,30 @@ describe('App', () => {
     expect(
       compiled.querySelectorAll('.editor-form input, .editor-form select, .editor-form textarea'),
     ).toHaveLength(12);
+    const cardNumberLabel = Array.from(compiled.querySelectorAll('.form-field')).find(
+      (field) => field.querySelector('span')?.textContent?.trim() === 'Card Number',
+    );
+    const cardNumberInput = cardNumberLabel?.querySelector('input');
+    expect(cardNumberInput?.value).toBe('001');
+    expect(cardNumberInput?.disabled).toBe(true);
     expect(
       Array.from(
         compiled.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
           '.editor-form input, .editor-form select, .editor-form textarea',
         ),
-      ).every((control) => control.value === ''),
+      )
+        .filter((control) => control !== cardNumberInput)
+        .every((control) => control.value === ''),
     ).toBe(true);
+
+    expect(
+      compiled.querySelector('.form-field:nth-of-type(12)')?.classList.contains('col-span-2'),
+    ).toBe(true);
+    expect(
+      compiled.querySelectorAll(
+        '.form-field:nth-of-type(10).self-start, .form-field:nth-of-type(11).self-start',
+      ),
+    ).toHaveLength(2);
 
     const cardName = compiled.querySelector<HTMLInputElement>('.editor-form input[type="text"]');
     expect(cardName).not.toBeNull();
@@ -118,8 +135,11 @@ describe('App', () => {
         compiled.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>(
           '.editor-form input, .editor-form select, .editor-form textarea',
         ),
-      ).every((control) => control.value === ''),
+      )
+        .filter((control) => control !== cardNumberInput)
+        .every((control) => control.value === ''),
     ).toBe(true);
+    expect(cardNumberInput?.value).toBe('002');
   });
 
   it('should filter the mock card list by number or name', async () => {

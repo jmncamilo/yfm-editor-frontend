@@ -55,70 +55,75 @@
 
       @if (selectedCard(); as card) {
         <p class="selected-card">{{ formatCardId(card.id) }} - {{ card.name }}</p>
-        <form #cardForm class="editor-form">
-          <label class="form-field">
+        <form #cardForm class="editor-form grid grid-cols-4 gap-x-3 gap-y-3.5">
+          <label class="form-field col-span-3">
             <span>Card Name</span>
             <input type="text" />
           </label>
-          <label class="form-field">
+          <label class="form-field col-span-1">
             <span>Card Number</span>
-            <input type="text" />
+            <input
+              class="disabled:opacity-60"
+              type="text"
+              [value]="formatCardId(card.id)"
+              disabled
+            />
           </label>
 
-          <label class="form-field">
+          <label class="form-field col-span-2">
             <span>Card Type</span>
             <select>
               <option value=""></option>
             </select>
           </label>
-          <label class="form-field">
+          <label class="form-field col-span-1">
             <span>Attribute</span>
             <select>
               <option value=""></option>
             </select>
           </label>
 
-          <label class="form-field">
+          <label class="form-field col-span-1">
             <span>Level / Stars</span>
             <input type="number" />
           </label>
-          <label class="form-field">
+          <label class="form-field col-span-1">
             <span>ATK</span>
             <input type="number" />
           </label>
-          <label class="form-field">
+          <label class="form-field col-span-1">
             <span>DEF</span>
             <input type="number" />
           </label>
 
-          <label class="form-field">
+          <label class="form-field col-span-1">
             <span>Password</span>
             <input type="text" />
           </label>
-          <label class="form-field">
+          <label class="form-field col-span-1">
             <span>Cost / Starchips</span>
             <input type="number" />
           </label>
 
-          <label class="form-field">
+          <label class="form-field col-span-2 col-start-1 row-start-4 self-start">
             <span>Guardian Star 1</span>
-            <select>
+            <select class="!min-h-9">
               <option value=""></option>
             </select>
           </label>
-          <label class="form-field">
+          <label class="form-field col-span-2 col-start-1 row-start-5 self-start">
             <span>Guardian Star 2</span>
-            <select>
+            <select class="!min-h-9">
               <option value=""></option>
             </select>
           </label>
 
-          <label class="form-field form-field--wide">
+          <label class="form-field col-span-2 col-start-3 row-start-4 row-span-2">
             <span>Card Description</span>
             <textarea rows="6"></textarea>
           </label>
 
-          <fieldset class="artwork-field form-field--wide">
+          <fieldset class="artwork-field col-span-full row-start-6">
             <legend>Card Artwork</legend>
             <div class="artwork-slots">
               <div class="artwork-slot">
