@@ -130,7 +130,7 @@
 }
 
 .card-row:focus-visible {
-  outline: 2px solid rgb(27 54 140 / 54%);
+  outline: 2px solid rgb(212 175 55 / 54%);
   outline-offset: 1px;
 }
 

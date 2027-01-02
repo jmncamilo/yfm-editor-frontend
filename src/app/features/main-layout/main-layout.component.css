@@ -90,7 +90,7 @@ a.module-link:hover {
 }
 
 a.module-link:focus-visible {
-  outline: 3px solid rgb(27 54 140 / 56%);
+  outline: 3px solid rgb(212 175 55 / 56%);
   outline-offset: 3px;
 }
 
